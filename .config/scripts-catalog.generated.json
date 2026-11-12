@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "scriptCount": 89,
+  "cliCount": 11,
+  "tasks": ["check", "fix", "format", "format:check", "lint", "lint:fix"],
+  "scripts": [
+    {
+      "path": ".vowen/scripts/cache/archive/paths.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "ArchiveEntryType",
+        "ArchiveRecord",
+        "MappedRecord",
+        "isPathWithinRoot",
+        "mapArchiveRecords",
+        "resolveMemberPath"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/cache/archive/read-tar.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "ArchiveReader",
+        "ExtensionState",
+        "decodeLongName",
+        "decompressed",
+        "entryType",
+        "headerRecord",
+        "isArchiveRootEntry",
+        "parsePax",
+        "paxSize",
+        "readExtension",
+        "readMember",
+        "scanCacheTar",
+        "setPax",
+        "tarNumber",
+        "textField",
+        "verifyHeader",
+        "writeFileBody"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/cache/archive/restore.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "RestoreArchiveOptions",
+        "SymlinkKind",
+        "archiveDirectoryPaths",
+        "assertDestinationType",
+        "canonicalRoot",
+        "chmodStaged",
+        "createStagedLinks",
+        "ensureStageParent",
+        "exists",
+        "preflightDestinations",
+        "publishDirectory",
+        "publishEntry",
+        "publishFile",
+        "publishRoots",
+        "publishSymlink",
+        "requireLink",
+        "restoreValidatedCacheArchive",
+        "stageRecord",
+        "stageRecords",
+        "stagedPath",
+        "symlinkKindsFor"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/cache/cache-cli.mts",
+      "isCli": false,
+      "describe": "Shared core for the vowen cache CLIs (restore.",
+      "exports": [
+        "ActionsCacheModule",
+        "CacheCliArgs",
+        "CacheCliParseResult",
+        "appendGithubOutputLines",
+        "composeRestoreOutputLines",
+        "expandFlagValues",
+        "isExactKeyMatch",
+        "logCacheCliError",
+        "logCacheCliLine",
+        "parseCacheCliArgs"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/cache/client.mts",
+      "isCli": false,
+      "describe": "First-party GitHub Actions cache-service client — the v2 twirp protocol the `@actions/cache` npm package speaks, reimplemented over vowen-li",
+      "exports": [
+        "CACHE_DOWNLOAD_TIMEOUT_MS",
+        "CACHE_KEYS_MAX_COUNT",
+        "CACHE_KEY_MAX_LENGTH",
+        "CACHE_SINGLE_UPLOAD_MAX_BYTES",
+        "CACHE_UPLOAD_TIMEOUT_MS",
+        "CACHE_VERSION_SALT",
+        "CacheVersionOptions",
+        "RESERVE_CACHE_ERROR_NAME",
+        "assertCacheReservationResponse",
+        "cacheVersion",
+        "isCacheReservationConflictError",
+        "reserveConflictError",
+        "restoreCache",
+        "saveCache",
+        "uploadCacheArchive",
+        "validateCacheKey",
+        "validateCacheKeySet",
+        "validateCachePaths"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/cache/mode.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "CACHE_SAVE_SKIPPED",
+        "CacheAccessMode",
+        "CacheModeDecision",
+        "CacheOperation",
+        "cacheModeSkipReason",
+        "resolveCacheMode"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/cache/restore.mts",
+      "isCli": true,
+      "describe": "restore paths from the GitHub Actions cache service, mirroring actions/cache/restore outputs",
+      "exports": ["CacheRestoreDeps", "runCacheRestore"]
+    },
+    {
+      "path": ".vowen/scripts/cache/save.mts",
+      "isCli": true,
+      "describe": "saves the given paths to the GitHub Actions cache under one key",
+      "exports": ["CacheSaveDeps", "isReserveConflict", "runCacheSave"]
+    },
+    {
+      "path": ".vowen/scripts/cache/tar-archive.mts",
+      "isCli": false,
+      "describe": "Archive leaf of the first-party cache-service client — compression detection, GNU tar resolution and argv builders, the workspace-relative m",
+      "exports": [
+        "CacheArchive",
+        "CacheCompressionMethod",
+        "TAR_MANIFEST_FILENAME",
+        "buildTarCreateArgs",
+        "buildTarExtractArgs",
+        "cacheArchiveFileName",
+        "cacheWorkingDirectory",
+        "createCacheArchive",
+        "createCacheScratchDirectory",
+        "detectCompressionMethod",
+        "extractCacheArchive",
+        "removeArchiveQuietly",
+        "resolveTarCommand",
+        "runZstdVersionProbe",
+        "tarCompressionCreateArgs",
+        "tarCompressionExtractArgs",
+        "tarPlatformArgs",
+        "toTarManifestPaths",
+        "windowsGnuTarPath"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/cache/twirp.mts",
+      "isCli": false,
+      "describe": "Wire-protocol leaf of the first-party cache-service client — the v2 twirp transport: service config read from the runner environment, the en",
+      "exports": [
+        "CACHE_TWIRP_RETRIES",
+        "CACHE_TWIRP_RETRY_DELAY_MS",
+        "CACHE_TWIRP_SERVICE",
+        "CacheEntryDownloadUrlResult",
+        "CacheServiceConfig",
+        "CreateCacheEntryRequest",
+        "CreateCacheEntryResult",
+        "FinalizeCacheEntryUploadRequest",
+        "FinalizeCacheEntryUploadResult",
+        "GetCacheEntryDownloadUrlRequest",
+        "asTwirpResponseRecord",
+        "buildCreateCacheEntryRequest",
+        "buildFinalizeCacheEntryUploadRequest",
+        "buildGetCacheEntryDownloadUrlRequest",
+        "cacheTwirpPost",
+        "cacheTwirpUrl",
+        "isCacheMissResponse",
+        "isCacheReservationConflictCode",
+        "isNonRetryableTwirpError",
+        "readCacheEntryId",
+        "readCacheServiceConfig",
+        "readCreateCacheEntryResponse",
+        "readFinalizeCacheEntryUploadResponse",
+        "readGetCacheEntryDownloadUrlResponse",
+        "readTwirpStringField"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/code-is-law/catalog.mts",
+      "isCli": true,
+      "describe": "Build, query, or verify the typed catalog of committed .mts scripts",
+      "exports": [
+        "DEFAULT_CATALOG_PATH",
+        "ScriptCatalog",
+        "ScriptCatalogEntry",
+        "buildScriptCatalog",
+        "findCatalogMatches",
+        "inspectScriptFile",
+        "isCatalogCurrent",
+        "renderCatalogDts",
+        "renderCatalogJson",
+        "runCatalogCli"
+      ],
+      "help": "Usage: node scripts/code-is-law/catalog.mts [--write|--check|--dts|--json|--find <query>|--out <path>]"
+    },
+    {
+      "path": ".vowen/scripts/code-is-law/check-outputs.mts",
+      "isCli": true,
+      "describe": "Verify tracked script outputs and *.generated.* files match their .mts generators",
+      "exports": [
+        "DEFAULT_OUTPUTS_MANIFEST",
+        "ExecRunner",
+        "OutputCheckResult",
+        "OutputDirRule",
+        "OutputsCheckSummary",
+        "ScriptOutputSpec",
+        "ScriptOutputsManifest",
+        "checkScriptOutputs",
+        "defaultExec",
+        "findUnregisteredOutputs",
+        "loadOutputsManifest",
+        "normalizeWithIgnorePatterns",
+        "runCheckOutputsCli",
+        "verifyScriptOutput"
+      ],
+      "help": "Usage: node scripts/code-is-law/check-outputs.mts [--config <path>] [--output <path>] [--json]"
+    },
+    {
+      "path": ".vowen/scripts/code-is-law/check-prose-recipes.mts",
+      "isCli": true,
+      "describe": "Flag long imperative shell recipes in agent/skill markdown files",
+      "exports": [
+        "ProseRecipeOptions",
+        "ProseRecipeSummary",
+        "ProseRecipeViolation",
+        "runCheckProseRecipesCli",
+        "scanMarkdownText",
+        "scanProseRecipes"
+      ],
+      "help": "Usage: node scripts/code-is-law/check-prose-recipes.mts [--paths a,b] [--include-docs] [--max-lines 6] [--json]"
+    },
+    {
+      "path": ".vowen/scripts/code-is-law/check-shell-hook.mts",
+      "isCli": true,
+      "describe": "PreToolUse hook enforcing code-is-law on shell commands and script-output writes",
+      "exports": [
+        "HookEvaluation",
+        "HookOptions",
+        "HookViolation",
+        "ParsedHookRequest",
+        "evaluateFileWrite",
+        "evaluateHookRequest",
+        "evaluateShellCommand",
+        "extractCommandFromHookPayload",
+        "parseHookPayload",
+        "runHookCli"
+      ],
+      "help": "Usage: node scripts/code-is-law/hook.mts [--command \"<cmd>\"|--path \"<file>\"] [--format agy] [--warn-only] [--json]"
+    },
+    {
+      "path": ".vowen/scripts/code-is-law/check.mts",
+      "isCli": true,
+      "describe": "Run all code-is-law checks (script catalog, script outputs, prose recipes)",
+      "exports": ["CodeIsLawReport", "runCodeIsLawChecks", "runCodeIsLawCli"],
+      "help": "Usage: node scripts/code-is-law/check.mts [--skip-outputs] [--include-docs] [--json]"
+    },
+    {
+      "path": ".vowen/scripts/code-is-law/runtime.mts",
+      "isCli": true,
+      "describe": "",
+      "exports": ["REPO_ROOT", "ScriptMeta", "isMainModule", "runMain"]
+    },
+    {
+      "path": ".vowen/scripts/code-is-law/scaffold.mts",
+      "isCli": true,
+      "describe": "${escapedDescribe}",
+      "exports": [
+        "ScaffoldOptions",
+        "ScaffoldPlan",
+        "applyScaffoldPlan",
+        "buildScaffoldPlan",
+        "normalizeScriptName",
+        "runScaffoldCli"
+      ],
+      "help": "Usage: node ${scriptPath} [--json]",
+      "heavyJob": "${options.heavyJob}"
+    },
+    {
+      "path": ".vowen/scripts/code-is-law/shared.mts",
+      "isCli": false,
+      "describe": "Shared path, CLI-flag, and directory-walk helpers for code-is-law scripts.",
+      "exports": [
+        "DEFAULT_SKIP_DIRS",
+        "collectFiles",
+        "isGeneratedFilename",
+        "readFlagValue",
+        "toPosix"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/constants/platform.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "getArch",
+        "getLibc",
+        "getOs",
+        "getTarget",
+        "isDarwin",
+        "isPosix",
+        "isWin32"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/env/boolean.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["envAsBoolean"]
+    },
+    {
+      "path": ".vowen/scripts/env/rewire.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "clearEnv",
+        "getAsyncHooks",
+        "getEnvValue",
+        "getIsolatedOverrides",
+        "getIsolatedOverridesStorage",
+        "hasOverride",
+        "isInEnv",
+        "resetEnv",
+        "safeProcessEnv",
+        "setEnv",
+        "withEnv",
+        "withEnvSync"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/errors/message.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["errorMessage"]
+    },
+    {
+      "path": ".vowen/scripts/fs/safe.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "SafeDeleteOptions",
+        "SafeMkdirOptions",
+        "safeDelete",
+        "safeDeleteSync",
+        "safeMkdir",
+        "safeMkdirSync"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/github/actions-runtime.mts",
+      "isCli": false,
+      "describe": "DRY readers for the GitHub Actions runner-injected runtime environment.",
+      "exports": [
+        "readActionsResultsUrl",
+        "readActionsRuntimeToken",
+        "requireActionsEnv"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/http-request.mts",
+      "isCli": false,
+      "describe": "Node-side HTTP request layer — the public surface (`httpJson`, `httpText`, `httpRequest`, `HttpResponseError`) for consumers on Node.",
+      "exports": ["httpBytes", "httpJson", "httpText"]
+    },
+    {
+      "path": ".vowen/scripts/http-request/download.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": []
+    },
+    {
+      "path": ".vowen/scripts/http-request/download/download-types.mts",
+      "isCli": false,
+      "describe": "Types for HTTP download + checksum-fetch operations.",
+      "exports": [
+        "ChecksumFile",
+        "FetchChecksumFileOptions",
+        "HttpDownloadOptions",
+        "HttpDownloadResult",
+        "HttpDownloadWriteStreamFactory",
+        "HttpDownloadWriteStreamOptions"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/http-request/download/download.mts",
+      "isCli": false,
+      "describe": "Streaming file downloads with retries, progress callbacks, and SHA-256 verification.",
+      "exports": ["httpDownload", "httpDownloadAttempt"]
+    },
+    {
+      "path": ".vowen/scripts/http-request/errors.mts",
+      "isCli": false,
+      "describe": "Error-message enrichment for HTTP/HTTPS requests.",
+      "exports": ["enrichErrorMessage"]
+    },
+    {
+      "path": ".vowen/scripts/http-request/request-attempt.mts",
+      "isCli": false,
+      "describe": "Single HTTP request attempt — the workhorse beneath the retrying `httpRequest` orchestrator.",
+      "exports": ["httpRequestAttempt"]
+    },
+    {
+      "path": ".vowen/scripts/http-request/request-types.mts",
+      "isCli": false,
+      "describe": "Types for HTTP request configuration — options, hooks, and Node `IncomingMessage` aliases.",
+      "exports": [
+        "HttpHookRequestInfo",
+        "HttpHookResponseInfo",
+        "HttpHooks",
+        "HttpRequestOptions",
+        "IncomingRequest",
+        "IncomingResponse"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/http-request/request.mts",
+      "isCli": false,
+      "describe": "Core HTTP/HTTPS request loop — the retry orchestrator.",
+      "exports": ["httpRequest"]
+    },
+    {
+      "path": ".vowen/scripts/http-request/response-reader.mts",
+      "isCli": false,
+      "describe": "Read a raw Node `IncomingMessage` into our `HttpResponse` shape.",
+      "exports": ["decodeBody", "readIncomingResponse"]
+    },
+    {
+      "path": ".vowen/scripts/http-request/response-types.mts",
+      "isCli": false,
+      "describe": "Types for HTTP response surface — `HttpResponse` with its fetch-like body accessors, and `HttpResponseError` for `throwOnError`.",
+      "exports": ["HttpResponse", "HttpResponseError"]
+    },
+    {
+      "path": ".vowen/scripts/http-request/shared.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["getCrypto", "getFs", "getHttp", "getHttps"]
+    },
+    {
+      "path": ".vowen/scripts/http-request/user-agent.mts",
+      "isCli": false,
+      "describe": "User-Agent header generation for vowen-utilities's outbound HTTP requests.",
+      "exports": [
+        "buildUserAgent",
+        "chainUserAgents",
+        "getSocketCallerUserAgent",
+        "sanitizeUserAgent"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/lib/paths/windows.mts",
+      "isCli": false,
+      "describe": "MIT licensed. See LICENSE in the generated library.",
+      "exports": ["splitWindowsPath"]
+    },
+    {
+      "path": ".vowen/scripts/logger/default.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["getDefaultLogger"]
+    },
+    {
+      "path": ".vowen/scripts/logger/logger.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["LOG_SYMBOLS", "Logger", "LoggerOptions", "NodeLogger"]
+    },
+    {
+      "path": ".vowen/scripts/paths/normalize.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["foldPathForCompare", "normalizePath"]
+    },
+    {
+      "path": ".vowen/scripts/process/child-process.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "ChildPromise",
+        "ChildResult",
+        "isPathCommand",
+        "isSpawnError",
+        "spawn",
+        "spawnSync",
+        "spawnSyncSanitized"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/process/executable-path.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["TrustedExecutableResult", "resolveTrustedExecutable"]
+    },
+    {
+      "path": ".vowen/scripts/process/is-main-module.mts",
+      "isCli": true,
+      "describe": "Entrypoint detection for vowen scripts.",
+      "exports": ["isMainModule"]
+    },
+    {
+      "path": ".vowen/scripts/process/main/run.mts",
+      "isCli": true,
+      "describe": "Fail-soft entrypoint runner for vowen + repo CLI scripts.",
+      "exports": ["runMain", "runMainAsync"]
+    },
+    {
+      "path": ".vowen/scripts/process/script-meta.mts",
+      "isCli": false,
+      "describe": "True when argv carries a bare `--`.",
+      "exports": [
+        "DescribeIdentity",
+        "ScriptMeta",
+        "bareDoubleDashMessage",
+        "describeManifestText",
+        "hasBareDoubleDash",
+        "helpRequest",
+        "helpText",
+        "isJsonRequested"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/process/script-output.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "getScriptArgs",
+        "getScriptLogger",
+        "scriptStdio",
+        "writeScriptStderr",
+        "writeScriptStdout"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/process/script-result.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "ScriptExit",
+        "ScriptResult",
+        "abortScript",
+        "renderScriptResult"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/repository/aliases.mts",
+      "isCli": false,
+      "describe": "Reject alternate names that only forward to another package command.",
+      "exports": ["scriptAliasProblems"]
+    },
+    {
+      "path": ".vowen/scripts/repository/checks.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "ReleaseConfig",
+        "checkGitHubRelease",
+        "checkNpmPackage",
+        "insideFile",
+        "releaseChecks"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/repository/commands.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "CommandConfig",
+        "Recipe",
+        "assertNoScriptAliases",
+        "coveragePlan",
+        "discoverTests",
+        "execute",
+        "main",
+        "packageManagerCommand",
+        "runCoreTask",
+        "runCoverage",
+        "runCoverageSuites",
+        "runRecipe",
+        "runScopedTask",
+        "runTask",
+        "runUmbrella"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/repository/deopt.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "DeoptConfig",
+        "DeoptFinding",
+        "DeoptLang",
+        "DeoptMode",
+        "DeoptProcessResult",
+        "DeoptRunOptions",
+        "DeoptSeverity",
+        "DeoptTarget",
+        "filterProjectFindings",
+        "parseCppOptOutput",
+        "parseDeoptMarkdown",
+        "parseGoEscapeOutput",
+        "runDeoptCheck"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/repository/docs.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "DocIssue",
+        "DocIssueKind",
+        "DocStyleOptions",
+        "DocStyleReport",
+        "ReadabilityMetrics",
+        "countSyllables",
+        "measureReadability",
+        "runDocsCheck",
+        "validateDocs"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/repository/lockstep-report.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "LockstepReportCardOverride",
+        "LockstepReportConfig",
+        "LockstepReportData",
+        "LockstepReportOptions",
+        "LockstepReportSkipRule",
+        "ReportBucket",
+        "ReportCardItem",
+        "ReportKeepItem",
+        "ReportMatrixSummary",
+        "ReportRow",
+        "collectLockstepReportData",
+        "generateLockstepReport",
+        "renderLockstepReportHtml",
+        "resolveReportAssetPath",
+        "runLockstepReport"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/repository/lockstep.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "LockstepIssue",
+        "LockstepIssueKind",
+        "LockstepValidationOptions",
+        "LockstepValidationReport",
+        "PORT_NAMES",
+        "PortName",
+        "runLockstepCheck",
+        "validateLockstepMatrices"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/repository/scope.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "FileTool",
+        "Scope",
+        "gitOutput",
+        "parseScope",
+        "scopedFiles",
+        "toolCommands"
+      ]
+    },
+    {
+      "path": ".vowen/scripts/repository/update.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "UpdateCommands",
+        "UpdateStage",
+        "runUpdateStages",
+        "validateUpdateStages"
+      ]
+    },
+    {
+      "path": "scripts/build-policy.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["distributionManifest", "readableDistribution"]
+    },
+    {
+      "path": "scripts/build-types.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["buildTypes"]
+    },
+    {
+      "path": "scripts/build.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["buildPackage", "entries", "entrySource", "runtimePaths"]
+    },
+    {
+      "path": "scripts/check/conpty.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["verifyConptyAssets"]
+    },
+    {
+      "path": "scripts/check/format.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["checkFormat"]
+    },
+    {
+      "path": "scripts/check/index.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["runCheck"]
+    },
+    {
+      "path": "scripts/check/policy.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "actionManifestIssues",
+        "actionModuleIssues",
+        "actionPackageIssues",
+        "checkPolicies",
+        "hasDynamicImport",
+        "moduleIssues",
+        "moduleRequests",
+        "packageIssues",
+        "sourceFiles"
+      ]
+    },
+    {
+      "path": "scripts/check/upstream.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "checkUpstream",
+        "containsUpstreamCall",
+        "hasUpstreamRegistration"
+      ]
+    },
+    {
+      "path": "scripts/ci/plan.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "WorkflowEvent",
+        "changedFiles",
+        "planMain",
+        "requiresFullVerification"
+      ]
+    },
+    {
+      "path": "scripts/ci/runners.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "RunnerPlan",
+        "affectedPlatforms",
+        "allRunners",
+        "platformRunners",
+        "platforms",
+        "selectAutomaticRunners",
+        "selectRunners"
+      ]
+    },
+    {
+      "path": "scripts/ci/targets.mts",
+      "isCli": false,
+      "describe": "Scope only recognized directory positions, never architecture words in filenames.",
+      "exports": [
+        "Architecture",
+        "Libc",
+        "Platform",
+        "RunnerTarget",
+        "muslContainer",
+        "pathScope",
+        "runnerMatrix",
+        "runnerTargets"
+      ]
+    },
+    {
+      "path": "scripts/commands.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["runCommands"]
+    },
+    {
+      "path": "scripts/fix/index.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["runFix"]
+    },
+    {
+      "path": "scripts/fmt/index.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["runFmt"]
+    },
+    {
+      "path": "scripts/fmt/upstream.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["formatUpstream"]
+    },
+    {
+      "path": "scripts/lint/index.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["runLint"]
+    },
+    {
+      "path": "scripts/setup.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["installHooks"]
+    },
+    {
+      "path": "scripts/sign-windows-helper.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "SigningDependencies",
+        "inspectSignatureScript",
+        "inspectSignedFile",
+        "signWindowsHelper",
+        "signedFileHash",
+        "signingMain"
+      ]
+    },
+    {
+      "path": "scripts/signing-http.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["DownloadResponse", "signingRequest"]
+    },
+    {
+      "path": "scripts/signing-identity.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["githubIdentityToken"]
+    },
+    {
+      "path": "scripts/signing-policy.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "SignedFileEvidence",
+        "SigningConfiguration",
+        "assertPeArchitecture",
+        "assertSignedFile",
+        "excludedCredentials",
+        "requiredSetting",
+        "signArguments",
+        "signingArchitectures",
+        "signingConfiguration",
+        "signingMetadata",
+        "timestampUrl"
+      ]
+    },
+    {
+      "path": "scripts/signing-tools.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "SigningTool",
+        "downloadTool",
+        "extractTool",
+        "installSigningTools",
+        "signingTools"
+      ]
+    },
+    {
+      "path": "scripts/sync-upstream.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["syncUpstream", "syncUpstreamMain"]
+    },
+    {
+      "path": "scripts/test-lanes.mts",
+      "isCli": false,
+      "describe": "Batch deadlines include worker startup and coverage on hosted runners.",
+      "exports": [
+        "TestLane",
+        "isTestLane",
+        "laneBudgets",
+        "midTests",
+        "slowTests",
+        "testLane"
+      ]
+    },
+    {
+      "path": "scripts/test.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "offlineTestEnv",
+        "runTestEnvOptions",
+        "runTests",
+        "testFiles",
+        "unitTestArguments"
+      ]
+    },
+    {
+      "path": "scripts/update/conpty-release.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "ConptyRelease",
+        "ConptyRequest",
+        "compareVersions",
+        "conptyPackage",
+        "downloadConpty",
+        "findConptyRelease",
+        "nugetBase",
+        "nugetJson"
+      ]
+    },
+    {
+      "path": "scripts/update/conpty-zip.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "extractZipDirectory",
+        "extractZipMember",
+        "extractZipMembers"
+      ]
+    },
+    {
+      "path": "scripts/update/conpty.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "conptyMembers",
+        "packConpty",
+        "updateConpty",
+        "updateConptyMain"
+      ]
+    },
+    {
+      "path": "scripts/update/index.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["runUpdate"]
+    },
+    {
+      "path": "scripts/update/upstream.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["updateUpstream", "updateUpstreamMain"]
+    },
+    {
+      "path": "scripts/upstream-checkout.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["prepareUpstream"]
+    },
+    {
+      "path": "scripts/upstream-inventory.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": [
+        "AstNode",
+        "QuotingCase",
+        "UpstreamCase",
+        "UpstreamFile",
+        "extractQuotingCases",
+        "inventorySource",
+        "inventoryUpstream",
+        "isTestCall",
+        "literal",
+        "parseUpstream",
+        "visitAst"
+      ]
+    },
+    {
+      "path": "scripts/verify-signed-package.mts",
+      "isCli": false,
+      "describe": "",
+      "exports": ["verifySignedPackage", "verifySignedPackageMain"]
+    }
+  ]
+}

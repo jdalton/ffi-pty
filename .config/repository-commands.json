@@ -1,0 +1,134 @@
+{
+  "tasks": {
+    "check": [
+      ["pnpm", "run", "format:check"],
+      ["pnpm", "run", "lint"],
+      ["pnpm", "run", "test"]
+    ],
+    "fix": [
+      ["pnpm", "run", "format"],
+      ["pnpm", "run", "lint:fix"],
+      ["pnpm", "run", "format:check"],
+      ["pnpm", "run", "lint"]
+    ],
+    "lint": [["pnpm", "exec", "oxlint", "--deny-warnings", "."]],
+    "lint:fix": [["pnpm", "exec", "oxlint", "--fix", "."]],
+    "format": [["pnpm", "exec", "oxfmt", "."]],
+    "format:check": [["pnpm", "exec", "oxfmt", "--check", "."]]
+  },
+  "fileTools": {
+    "lint": [
+      {
+        "name": "JavaScript/TypeScript",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".jsx",
+          ".ts",
+          ".mts",
+          ".cts",
+          ".tsx"
+        ],
+        "check": [
+          "pnpm",
+          "exec",
+          "oxlint",
+          "--deny-warnings",
+          "--no-error-on-unmatched-pattern",
+          "--",
+          "{files}"
+        ],
+        "fix": [
+          "pnpm",
+          "exec",
+          "oxlint",
+          "--fix",
+          "--no-error-on-unmatched-pattern",
+          "--",
+          "{files}"
+        ]
+      },
+      {
+        "name": "C/C++",
+        "extensions": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp"],
+        "check": ["clang-tidy", "{files}"],
+        "fix": ["clang-tidy", "--fix", "{files}"]
+      }
+    ],
+    "format": [
+      {
+        "name": "Source and documents",
+        "extensions": [
+          ".js",
+          ".mjs",
+          ".cjs",
+          ".jsx",
+          ".ts",
+          ".mts",
+          ".cts",
+          ".tsx",
+          ".json",
+          ".jsonc",
+          ".md",
+          ".mdx",
+          ".yaml",
+          ".yml",
+          ".css",
+          ".html"
+        ],
+        "check": [
+          "pnpm",
+          "exec",
+          "oxfmt",
+          "--check",
+          "--no-error-on-unmatched-pattern",
+          "--",
+          "{files}"
+        ],
+        "fix": [
+          "pnpm",
+          "exec",
+          "oxfmt",
+          "--no-error-on-unmatched-pattern",
+          "--",
+          "{files}"
+        ]
+      },
+      {
+        "name": "C/C++",
+        "extensions": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp"],
+        "check": ["clang-format", "--dry-run", "--Werror", "{files}"],
+        "fix": ["clang-format", "-i", "{files}"]
+      }
+    ]
+  },
+  "updateStages": [
+    {
+      "name": "dependencies-and-tools",
+      "gate": [],
+      "apply": [],
+      "verify": [["pnpm", "run", "check"]]
+    },
+    {
+      "name": "vowen",
+      "gate": [["vowen", "plan"]],
+      "apply": [
+        ["vowen", "inline", "--apply"],
+        ["pnpm", "install"]
+      ],
+      "verify": [["pnpm", "run", "coverage"]]
+    }
+  ],
+  "testPatterns": [
+    "test/**/*.test.mts",
+    "test/**/*.test.mjs",
+    "test/**/*.test.js",
+    "test/**/*.test.cjs"
+  ],
+  "fuzzPatterns": [
+    "test/fuzz/**/*.test.mts",
+    "test/fuzz/**/*.test.mjs",
+    "test/fuzz/**/*.test.js"
+  ]
+}

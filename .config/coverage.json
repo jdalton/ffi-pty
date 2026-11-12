@@ -1,0 +1,29 @@
+{
+  "threshold": 99,
+  "include": ["src/**/*.mts", "scripts/**/*.mts", "paths/**/*.mts"],
+  "exclude": [
+    "src/contract.mts",
+    "src/win32/windows-transport.mts",
+    "src/win32/windows-protocol.mts"
+  ],
+  "platformExclude": {
+    "darwin": [
+      "src/linux/**/*.mts",
+      "src/win32/windows*.mts",
+      "scripts/build/win32/helper.mts"
+    ],
+    "linux": [
+      "src/darwin/**/*.mts",
+      "src/win32/windows*.mts",
+      "scripts/build/win32/helper.mts"
+    ],
+    "win32": ["src/darwin/**/*.mts", "src/linux/**/*.mts", "src/unix*.mts"]
+  },
+  "libcExclude": {
+    "glibc": [
+      "src/linux/musl/musl-bootstrap.mts",
+      "src/linux/musl/startup.mts"
+    ],
+    "musl": ["src/linux/glibc/bootstrap.mts"]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "./config.schema.json",
+  "schemaVersion": 2,
+  "snippets": [
+    "action/check",
+    "action/debug",
+    "check/code-is-law",
+    "coverage/accumulate",
+    "hook/check",
+    "repository/commands",
+    "rolldown/build-report",
+    "rolldown/output-policy",
+    "settings/clang-format",
+    "settings/clang-tidy",
+    "settings/editorconfig",
+    "settings/quality",
+    "utility/paths/windows",
+    "utility/run-check"
+  ],
+  "contexts": [
+    {
+      "path": "src",
+      "profile": "javascript",
+      "conditions": [
+        "test"
+      ]
+    },
+    {
+      "path": "scripts",
+      "profile": "javascript",
+      "conditions": [
+        "test"
+      ]
+    },
+    {
+      "path": "test",
+      "profile": "javascript",
+      "conditions": [
+        "test"
+      ]
+    }
+  ],
+  "project": {
+    "repository": {
+      "name": "ffi-pty",
+      "shape": "solo"
+    },
+    "build": {
+      "source": "npm-registry",
+      "artifact": "js",
+      "runtime": "node"
+    }
+  }
+}

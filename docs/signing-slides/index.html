@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ffi-pty · How signing works</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10151e;
+      --ink: #eef3fa;
+      --muted: #a9b7cb;
+      --blue: #8bb9ff;
+      --green: #81c995;
+      --yellow: #fdd663;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font:
+        22px/1.5 system-ui,
+        -apple-system,
+        sans-serif;
+    }
+    main {
+      max-width: 1240px;
+      margin: auto;
+      padding: 50px 70px 110px;
+    }
+    .slide {
+      display: none;
+      min-height: 70vh;
+    }
+    .slide.active {
+      display: block;
+    }
+    h1 {
+      font-size: clamp(48px, 6.5vw, 88px);
+      line-height: 1.06;
+      letter-spacing: -0.055em;
+      max-width: 950px;
+      margin: 55px 0 30px;
+    }
+    h2 {
+      font-size: clamp(36px, 4.4vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      margin: 30px 0;
+    }
+    h3 {
+      font-size: 25px;
+      margin: 0 0 10px;
+    }
+    p {
+      max-width: 900px;
+      color: var(--muted);
+    }
+    .eyebrow {
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .lead {
+      font-size: 29px;
+      max-width: 850px;
+    }
+    .accent {
+      color: var(--blue);
+    }
+    .good {
+      color: var(--green);
+    }
+    .pending {
+      color: var(--yellow);
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      margin-top: 40px;
+    }
+    .cols > div {
+      border-top: 2px solid #354359;
+      padding-top: 24px;
+    }
+    .steps {
+      list-style: none;
+      padding: 0;
+      counter-reset: step;
+    }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 15px;
+      margin: 23px 0;
+    }
+    .steps li:before {
+      content: counter(step, decimal-leading-zero);
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+    }
+    .steps p {
+      margin: 3px 0;
+      font-size: 20px;
+    }
+    code {
+      font:
+        0.8em/1.5 ui-monospace,
+        SFMono-Regular,
+        monospace;
+      color: #bed5fc;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #192230;
+      padding: 24px;
+      border-left: 3px solid var(--blue);
+      font-size: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 19px;
+    }
+    td,
+    th {
+      text-align: left;
+      padding: 13px 8px;
+      border-bottom: 1px solid #354359;
+    }
+    td:first-child {
+      width: 58%;
+    }
+    a {
+      color: var(--blue);
+    }
+    details {
+      margin: 22px 0;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    summary {
+      cursor: pointer;
+      color: var(--blue);
+    }
+    .source {
+      font-size: 15px;
+      margin-top: 30px;
+    }
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #10151ef5;
+      border-top: 1px solid #354359;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      gap: 16px;
+      font-size: 15px;
+    }
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: #22324a;
+      border: 1px solid #4c6382;
+      padding: 9px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 4px;
+    }
+    nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .all .slide {
+      display: block;
+      border-bottom: 1px solid #354359;
+      padding-bottom: 70px;
+      margin-bottom: 70px;
+      min-height: 0;
+    }
+    .all h1 {
+      margin-top: 0;
+    }
+    @media (max-width: 700px) {
+      main {
+        padding: 30px 24px 140px;
+      }
+      .cols {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .lead {
+        font-size: 24px;
+      }
+      table {
+        font-size: 15px;
+      }
+      footer {
+        padding: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: none;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      main {
+        padding: 0;
+      }
+      .slide,
+      .all .slide {
+        display: block;
+        break-after: page;
+        min-height: 0;
+        border: 0;
+        margin: 0;
+        padding: 24px;
+      }
+      footer {
+        display: none;
+      }
+      p,
+      details {
+        color: #334155;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      details {
+        display: block;
+      }
+      pre {
+        background: #eef2f6;
+      }
+      code,
+      a,
+      .accent,
+      .eyebrow {
+        color: #245393;
+      }
+    }
+  </style>
+  <main>
+    <section class="slide active">
+      <div class="eyebrow">ffi-pty / Signing explained</div>
+      <h1>A trusted signature<br />on our Windows helper</h1>
+      <p class="lead">
+        GitHub builds the executable. Azure signs it under your verified
+        identity. Windows checks who signed it and whether it changed.
+      </p>
+      <p>
+        Our setup, explained step by step.<br /><span class="good"
+          >Azure configured</span
+        >
+        · <span class="pending">CI integration pending</span>
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">01 / Purpose</div>
+      <h2>What the signature gives us</h2>
+      <div class="cols">
+        <div>
+          <h3>A named publisher</h3>
+          <p>
+            The certificate identifies <strong>John-David Dalton</strong> as the
+            publisher of the signed helper.
+          </p>
+          <h3>File integrity</h3>
+          <p>Changing signed executable content invalidates its signature.</p>
+        </div>
+        <div>
+          <h3>A check before execution</h3>
+          <p>
+            ffi-pty checks Authenticode validity and the configured publisher
+            before using its optional native helper.
+          </p>
+          <h3>Limits</h3>
+          <p>
+            A signature does not prove software is bug-free or guarantee that
+            Windows never shows a reputation warning.
+          </p>
+        </div>
+      </div>
+      <p class="source">
+        Runtime behavior: <code>src/windows-helper-trust.mts</code>.
+        <a
+          href="https://learn.microsoft.com/en-us/windows/win32/seccrypto/authenticode"
+          >Microsoft Authenticode</a
+        >
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">02 / Azure’s pieces</div>
+      <h2>Why Azure has so many names</h2>
+      <table>
+        <tr>
+          <th>What we created or used</th>
+          <th>What it does</th>
+        </tr>
+        <tr>
+          <td>Directory: <strong>App Signing</strong></td>
+          <td>Holds identities and applications.</td>
+        </tr>
+        <tr>
+          <td>Subscription: <strong>App Signing</strong></td>
+          <td>Holds resource ownership and billing.</td>
+        </tr>
+        <tr>
+          <td>Resource group: <strong>Default</strong></td>
+          <td>Groups the Azure resources.</td>
+        </tr>
+        <tr>
+          <td>Signing account: <strong>jdalton</strong></td>
+          <td>Hosts our Artifact Signing profiles in East US.</td>
+        </tr>
+        <tr>
+          <td>Identity: <strong>John-David Dalton</strong></td>
+          <td>Microsoft’s completed publisher verification.</td>
+        </tr>
+        <tr>
+          <td>Certificate profile: <strong>ffi-pty</strong></td>
+          <td>Provides Public Trust certificates for signing.</td>
+        </tr>
+      </table>
+      <p class="source">
+        Configuration verified in Azure on November 11, 2026.
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">03 / Identity and permission</div>
+      <h2>GitHub has its own Azure identity</h2>
+      <div class="cols">
+        <div>
+          <h3>ffi-pty GitHub Signing</h3>
+          <p>
+            The app registration describes the CI application. Its service
+            principal is the identity Azure gives permissions to.
+          </p>
+          <p>
+            Federation lets an eligible GitHub job authenticate as this app
+            using a temporary token.
+          </p>
+        </div>
+        <div>
+          <h3>Permission limited to one profile</h3>
+          <p>
+            We assigned
+            <strong>Artifact Signing Certificate Profile Signer</strong> on
+            <code>jdalton / ffi-pty</code>.
+          </p>
+          <p>
+            This grants signing access to this profile. We did not grant the app
+            subscription ownership.
+          </p>
+        </div>
+      </div>
+      <p class="source">
+        <a
+          href="https://learn.microsoft.com/en-us/azure/artifact-signing/tutorial-assign-roles"
+          >Azure signing roles</a
+        >
+        ·
+        <a
+          href="https://github.com/Azure/artifact-signing-action/blob/main/docs/OIDC.md"
+          >Azure’s OIDC setup</a
+        >
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">04 / The trust handshake</div>
+      <h2>A temporary badge for each job</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <strong>GitHub identifies the running job</strong>
+            <p>
+              A job with <code>id-token: write</code> requests an OIDC identity
+              token.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Microsoft Entra checks the token</strong>
+            <p>
+              It checks GitHub as issuer, the intended audience, and our exact
+              repository/environment subject.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Azure issues temporary access</strong>
+            <p>
+              The job receives an access token for the signing app. Its role
+              limits what that token can do.
+            </p>
+          </div>
+        </li>
+      </ol>
+      <details>
+        <summary>Our exact trust match</summary>
+        <pre><code>Issuer: https://token.actions.githubusercontent.com
+Audience: api://AzureADTokenExchange
+Subject:
+repo:jdalton@4303/ffi-pty@1454074603:environment:sign-azure-artifact</code></pre>
+        <p>
+          The numeric IDs bind this trust to the actual GitHub owner and
+          repository. The environment name is also part of the match.
+        </p>
+      </details>
+      <p class="source">
+        <a
+          href="https://docs.github.com/en/actions/concepts/security/openid-connect"
+          >GitHub OIDC</a
+        >
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">05 / GitHub configuration</div>
+      <h2>Six settings, stored as secrets</h2>
+      <p>
+        Environment: <code>sign-azure-artifact</code>. We stored every setting
+        as an environment secret, as requested.
+      </p>
+      <table>
+        <tr>
+          <th>Secret name</th>
+          <th>Meaning</th>
+        </tr>
+        <tr>
+          <td><code>AZURE_TENANT_ID</code></td>
+          <td>Which Azure directory to authenticate with.</td>
+        </tr>
+        <tr>
+          <td><code>AZURE_CLIENT_ID</code></td>
+          <td>Which CI app identity to use.</td>
+        </tr>
+        <tr>
+          <td><code>AZURE_SUBSCRIPTION_ID</code></td>
+          <td>Which subscription holds the resources.</td>
+        </tr>
+        <tr>
+          <td><code>AZURE_ARTIFACT_SIGNING_ENDPOINT</code></td>
+          <td>The East US signing service address.</td>
+        </tr>
+        <tr>
+          <td><code>AZURE_ARTIFACT_SIGNING_ACCOUNT_NAME</code></td>
+          <td>Our account: jdalton.</td>
+        </tr>
+        <tr>
+          <td><code>AZURE_ARTIFACT_SIGNING_CERTIFICATE_PROFILE_NAME</code></td>
+          <td>Our profile: ffi-pty.</td>
+        </tr>
+      </table>
+      <p>
+        These are identifiers and routing settings. We have no stored Azure
+        client password or exported signing private key.
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">06 / Planned CI workflow</div>
+      <h2>Build, sign, verify, then package</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <strong>Build the Windows helper</strong>
+            <p>Compile the C++ source into the executable that will ship.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Authenticate and sign</strong>
+            <p>
+              Exchange the GitHub identity token. Run Microsoft SignTool with
+              the Artifact Signing client, using SHA-256 and a timestamp.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Verify the finished executable</strong>
+            <p>
+              Check the signature and expected publisher. Fail the job if
+              verification fails.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Package the signed file</strong>
+            <p>
+              Include that exact binary in the distribution. Do not modify it
+              after signing.
+            </p>
+          </div>
+        </li>
+      </ol>
+      <p class="pending">
+        This workflow is still to be implemented and tested. Our plan uses
+        inline GitHub workflow commands, with no third-party actions.
+      </p>
+      <p class="source">
+        <a
+          href="https://learn.microsoft.com/en-us/azure/artifact-signing/how-to-signing-integrations"
+          >Microsoft signing integration guide</a
+        >
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">07 / On the user’s computer</div>
+      <h2>The runtime verifies the helper</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <strong>Quick certificate sniff</strong>
+            <p>
+              Read a small portion of the executable to check whether a
+              signature could be present. This is only an early filter.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Full trust check</strong>
+            <p>
+              Windows checks Authenticode. ffi-pty also checks the configured
+              publisher, and issuer when configured.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Choose the helper</strong>
+            <p>
+              Use the native helper when verification passes and the backend
+              needs it. Otherwise, fall back to the Node broker.
+            </p>
+          </div>
+        </li>
+      </ol>
+      <p>
+        Azure signs during CI. End users do not need an Azure account or our
+        GitHub secrets.
+      </p>
+      <p class="source">
+        Local implementation: <code>src/windows-helper-trust.mts</code> and
+        <code>src/windows-helper-publisher.mts</code>.
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">08 / Operations</div>
+      <h2>What we maintain over time</h2>
+      <div class="cols">
+        <div>
+          <h3>Identity and certificates</h3>
+          <p>
+            Publisher identity validation expires
+            <strong>November 11, 2027</strong>. Renew it before then.
+          </p>
+          <p>
+            The first certificate shown in Azure runs November 11–14, 2026. The
+            profile manages short-lived signing certificates. Timestamping
+            records when signing occurred.
+          </p>
+        </div>
+        <div>
+          <h3>Access and release controls</h3>
+          <p>
+            The GitHub environment currently has no protection rules. We still
+            need to decide branch restrictions and reviewer requirements.
+          </p>
+          <p>
+            Signing an EXE, publishing to npm, and creating a GitHub release are
+            separate operations with separate permissions.
+          </p>
+        </div>
+      </div>
+      <p class="source">
+        Dates and environment state from our setup.
+        <a
+          href="https://learn.microsoft.com/en-us/azure/artifact-signing/concept-certificate-management"
+          >Certificate management</a
+        >
+      </p>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">09 / Current status</div>
+      <h2>
+        Azure is ready.<br /><span class="accent"
+          >The first signed CI build is next.</span
+        >
+      </h2>
+      <div class="cols">
+        <div>
+          <h3 class="good">Completed</h3>
+          <p>
+            Publisher verification<br />Public Trust profile<br />GitHub
+            federation<br />Profile-scoped signing role<br />Six environment
+            secrets
+          </p>
+        </div>
+        <div>
+          <h3 class="pending">Still to do</h3>
+          <p>
+            Implement the inline signing workflow<br />Set release environment
+            protections<br />Configure the exact publisher policy<br />Run and
+            verify a signed Windows build<br />Verify the packaged helper on
+            Windows
+          </p>
+        </div>
+      </div>
+      <details>
+        <summary>Reference links</summary>
+        <p>
+          <a href="https://github.com/jdalton/ffi-pty/settings/environments"
+            >GitHub environments</a
+          ><br /><a
+            href="https://learn.microsoft.com/en-us/azure/artifact-signing/tutorial-assign-roles"
+            >Signing roles</a
+          ><br /><a
+            href="https://learn.microsoft.com/en-us/azure/artifact-signing/how-to-signing-integrations"
+            >SignTool integration</a
+          ><br /><a
+            href="https://docs.github.com/en/actions/concepts/security/openid-connect"
+            >OIDC explained</a
+          >
+        </p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <span class="brand">ffi-pty / Azure Artifact Signing</span>
+    <nav aria-label="Slide navigation">
+      <button id="prev" aria-label="Previous slide">←</button
+      ><span id="count" aria-live="polite"></span
+      ><button id="next" aria-label="Next slide">→</button
+      ><button id="all">Read all</button><button id="print">Print / PDF</button>
+    </nav>
+  </footer>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')]
+    let index = 0
+    const count = document.querySelector('#count')
+    function show(n) {
+      index = Math.max(0, Math.min(slides.length - 1, n))
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index)
+        s.setAttribute('aria-label', `Slide ${i + 1} of ${slides.length}`)
+      })
+      count.textContent = `${index + 1} / ${slides.length}`
+      document.querySelector('#prev').disabled = index === 0
+      document.querySelector('#next').disabled = index === slides.length - 1
+      history.replaceState(null, '', `#${index + 1}`)
+      window.scrollTo(0, 0)
+    }
+    document.querySelector('#prev').onclick = () => show(index - 1)
+    document.querySelector('#next').onclick = () => show(index + 1)
+    document.querySelector('#all').onclick = () => {
+      const all = document.body.classList.toggle('all')
+      document.querySelector('#all').textContent = all
+        ? 'Slide view'
+        : 'Read all'
+      if (!all) show(index)
+    }
+    document.querySelector('#print').onclick = () => window.print()
+    document.addEventListener('keydown', e => {
+      if (e.target.closest('button,summary,a,input')) return
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault()
+        show(index + 1)
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault()
+        show(index - 1)
+      }
+      if (e.key === 'Home') show(0)
+      if (e.key === 'End') show(slides.length - 1)
+    })
+    show(Number(location.hash.slice(1) || 1) - 1)
+  </script>
+</html>
