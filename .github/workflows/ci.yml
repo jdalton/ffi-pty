@@ -1,4 +1,4 @@
-# Inlined by Vowen. No remote or local actions; only runner tools and repository devDependencies.
+# Inlined by Pulk. No remote or local actions; only runner tools and repository devDependencies.
 name: 'ci: tests'
 run-name: 'ci: tests (${{ github.ref_name }})'
 
@@ -217,7 +217,7 @@ jobs:
 
       - name: Restore pnpm store
         id: cache
-        uses: ./.github/actions/vowen/cache-pnpm-store
+        uses: ./.github/actions/pulk/cache-pnpm-store
 
       - name: Install repository dependencies
         id: dependencies
@@ -227,7 +227,7 @@ jobs:
       - name: Save pnpm store
         if: always() && steps.dependencies.outcome == 'success' && steps.cache.outputs.cache-enabled == 'true' && env.PNPM_STORE_CACHE_HIT != 'true'
         run: |
-          node .vowen/scripts/cache/save.mts \
+          node .pulk/scripts/cache/save.mts \
             --path "$PNPM_STORE_PATH" \
             --key "$PNPM_STORE_CACHE_KEY"
       - name: Run fast tests

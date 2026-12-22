@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 export async function build(code, plugins, options = {}) {
-  const source = process.env.VOWEN_ROLLDOWN_MODULE
+  const source = process.env.PULK_ROLLDOWN_MODULE
   const { rolldown } = require(source || 'rolldown')
   const bundle = await rolldown({
     input: 'fixture:entry',

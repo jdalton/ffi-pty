@@ -10,7 +10,7 @@ const NODE_BUILTINS = new Set([
   ...builtinModules,
   ...builtinModules.map(name => `node:${name}`),
 ])
-const LOCAL_ACTION_PREFIX = './.github/actions/vowen/'
+const LOCAL_ACTION_PREFIX = './.github/actions/pulk/'
 
 type AstNode = Record<string, unknown>
 
@@ -201,7 +201,7 @@ export function checkPolicies(root = repositoryRoot) {
       issues.push(...moduleIssues(file, readFileSync(file, 'utf8')))
     }
   }
-  const actionRoot = join(root, '.github/actions/vowen')
+  const actionRoot = join(root, '.github/actions/pulk')
   for (const file of allFilesBelow(actionRoot)) {
     if (!/\.(?:mts|mjs|cjs|ts|js)$/.test(file)) {
       continue

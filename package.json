@@ -55,14 +55,14 @@
     "update": "node scripts/update/index.mts",
     "upstream:sync": "node scripts/sync-upstream.mts",
     "fix": "node scripts/fix/index.mts",
-    "check:publish": "node .vowen/scripts/repository/commands.mts check:publish",
-    "check:release": "node .vowen/scripts/repository/commands.mts check:release",
-    "lint:fix": "node .vowen/scripts/repository/commands.mts lint:fix",
-    "fuzz": "node .vowen/scripts/repository/commands.mts fuzz",
-    "coverage": "node .vowen/scripts/repository/commands.mts coverage",
-    "check:code-is-law": "node .vowen/scripts/code-is-law/check.mts",
-    "check:outputs": "node .vowen/scripts/code-is-law/check-outputs.mts",
-    "gen:catalog": "node .vowen/scripts/code-is-law/catalog.mts --write"
+    "check:publish": "node .pulk/scripts/repository/commands.mts check:publish",
+    "check:release": "node .pulk/scripts/repository/commands.mts check:release",
+    "lint:fix": "node .pulk/scripts/repository/commands.mts lint:fix",
+    "fuzz": "node .pulk/scripts/repository/commands.mts fuzz",
+    "coverage": "node .pulk/scripts/repository/commands.mts coverage",
+    "check:code-is-law": "node .pulk/scripts/code-is-law/check.mts",
+    "check:outputs": "node .pulk/scripts/code-is-law/check-outputs.mts",
+    "gen:catalog": "node .pulk/scripts/code-is-law/catalog.mts --write"
   },
   "devDependencies": {
     "@types/node": "26.6.7",

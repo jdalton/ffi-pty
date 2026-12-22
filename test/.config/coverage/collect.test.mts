@@ -20,7 +20,7 @@ for (const scenario of [
   'spawn-error',
 ] as const) {
   test(`collection records ${scenario} without accepting incomplete evidence`, () => {
-    const root = mkdtempSync(join(tmpdir(), 'vowen-collect-'))
+    const root = mkdtempSync(join(tmpdir(), 'pulk-collect-'))
     writeFileSync(join(root, 'a.mts'), 'same source')
     writeFileSync(join(root, 'glibc-only.mts'), 'glibc implementation')
     writeFileSync(join(root, 'musl-only.mts'), 'musl implementation')

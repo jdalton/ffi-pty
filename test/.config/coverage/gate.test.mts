@@ -7,7 +7,7 @@ import { gateCoverage, gateMain } from '../../../.config/coverage/gate.mts'
 import { fixture } from './fixture.mts'
 
 test('gate merges complete evidence, writes measured badges, and rejects stale sources', () => {
-  const root = mkdtempSync(join(tmpdir(), 'vowen-gate-'))
+  const root = mkdtempSync(join(tmpdir(), 'pulk-gate-'))
   try {
     writeFileSync(join(root, 'a.mts'), 'same source')
     for (const [run, hit] of [

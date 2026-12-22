@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
-node .vowen/scripts/hooks/dispatch.cjs check .vowen/scripts/repository/commands.mts format:check --staged
-node .vowen/scripts/hooks/dispatch.cjs check .vowen/scripts/repository/commands.mts lint --staged
+node .pulk/scripts/hooks/dispatch.cjs check .pulk/scripts/repository/commands.mts format:check --staged
+node .pulk/scripts/hooks/dispatch.cjs check .pulk/scripts/repository/commands.mts lint --staged

@@ -28,7 +28,7 @@ test('unit discovery excludes integration tests and keeps tooling separate', () 
   assert.ok(testFiles(root, 'tooling').includes('test/scripts/test.test.mts'))
   assert.ok(
     testFiles(root, 'tooling').includes(
-      'test/.vowen/scripts/cache/archive/restore.test.mts',
+      'test/.pulk/scripts/cache/archive/restore.test.mts',
     ),
   )
   assert.throws(() => testFiles(root, 'unknown'), /Unknown/)

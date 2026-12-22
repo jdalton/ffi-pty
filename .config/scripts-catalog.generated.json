@@ -5,7 +5,7 @@
   "tasks": ["check", "fix", "format", "format:check", "lint", "lint:fix"],
   "scripts": [
     {
-      "path": ".vowen/scripts/cache/archive/paths.mts",
+      "path": ".pulk/scripts/cache/archive/paths.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/cache/archive/read-tar.mts",
+      "path": ".pulk/scripts/cache/archive/read-tar.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/cache/archive/restore.mts",
+      "path": ".pulk/scripts/cache/archive/restore.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -70,9 +70,9 @@
       ]
     },
     {
-      "path": ".vowen/scripts/cache/cache-cli.mts",
+      "path": ".pulk/scripts/cache/cache-cli.mts",
       "isCli": false,
-      "describe": "Shared core for the vowen cache CLIs (restore.",
+      "describe": "Shared core for the pulk cache CLIs (restore.",
       "exports": [
         "ActionsCacheModule",
         "CacheCliArgs",
@@ -87,9 +87,9 @@
       ]
     },
     {
-      "path": ".vowen/scripts/cache/client.mts",
+      "path": ".pulk/scripts/cache/client.mts",
       "isCli": false,
-      "describe": "First-party GitHub Actions cache-service client — the v2 twirp protocol the `@actions/cache` npm package speaks, reimplemented over vowen-li",
+      "describe": "First-party GitHub Actions cache-service client — the v2 twirp protocol the `@actions/cache` npm package speaks, reimplemented over pulk-lib",
       "exports": [
         "CACHE_DOWNLOAD_TIMEOUT_MS",
         "CACHE_KEYS_MAX_COUNT",
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/cache/mode.mts",
+      "path": ".pulk/scripts/cache/mode.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -125,19 +125,19 @@
       ]
     },
     {
-      "path": ".vowen/scripts/cache/restore.mts",
+      "path": ".pulk/scripts/cache/restore.mts",
       "isCli": true,
       "describe": "restore paths from the GitHub Actions cache service, mirroring actions/cache/restore outputs",
       "exports": ["CacheRestoreDeps", "runCacheRestore"]
     },
     {
-      "path": ".vowen/scripts/cache/save.mts",
+      "path": ".pulk/scripts/cache/save.mts",
       "isCli": true,
       "describe": "saves the given paths to the GitHub Actions cache under one key",
       "exports": ["CacheSaveDeps", "isReserveConflict", "runCacheSave"]
     },
     {
-      "path": ".vowen/scripts/cache/tar-archive.mts",
+      "path": ".pulk/scripts/cache/tar-archive.mts",
       "isCli": false,
       "describe": "Archive leaf of the first-party cache-service client — compression detection, GNU tar resolution and argv builders, the workspace-relative m",
       "exports": [
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/cache/twirp.mts",
+      "path": ".pulk/scripts/cache/twirp.mts",
       "isCli": false,
       "describe": "Wire-protocol leaf of the first-party cache-service client — the v2 twirp transport: service config read from the runner environment, the en",
       "exports": [
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/code-is-law/catalog.mts",
+      "path": ".pulk/scripts/code-is-law/catalog.mts",
       "isCli": true,
       "describe": "Build, query, or verify the typed catalog of committed .mts scripts",
       "exports": [
@@ -213,7 +213,7 @@
       "help": "Usage: node scripts/code-is-law/catalog.mts [--write|--check|--dts|--json|--find <query>|--out <path>]"
     },
     {
-      "path": ".vowen/scripts/code-is-law/check-outputs.mts",
+      "path": ".pulk/scripts/code-is-law/check-outputs.mts",
       "isCli": true,
       "describe": "Verify tracked script outputs and *.generated.* files match their .mts generators",
       "exports": [
@@ -235,7 +235,7 @@
       "help": "Usage: node scripts/code-is-law/check-outputs.mts [--config <path>] [--output <path>] [--json]"
     },
     {
-      "path": ".vowen/scripts/code-is-law/check-prose-recipes.mts",
+      "path": ".pulk/scripts/code-is-law/check-prose-recipes.mts",
       "isCli": true,
       "describe": "Flag long imperative shell recipes in agent/skill markdown files",
       "exports": [
@@ -249,7 +249,7 @@
       "help": "Usage: node scripts/code-is-law/check-prose-recipes.mts [--paths a,b] [--include-docs] [--max-lines 6] [--json]"
     },
     {
-      "path": ".vowen/scripts/code-is-law/check-shell-hook.mts",
+      "path": ".pulk/scripts/code-is-law/check-shell-hook.mts",
       "isCli": true,
       "describe": "PreToolUse hook enforcing code-is-law on shell commands and script-output writes",
       "exports": [
@@ -267,20 +267,20 @@
       "help": "Usage: node scripts/code-is-law/hook.mts [--command \"<cmd>\"|--path \"<file>\"] [--format agy] [--warn-only] [--json]"
     },
     {
-      "path": ".vowen/scripts/code-is-law/check.mts",
+      "path": ".pulk/scripts/code-is-law/check.mts",
       "isCli": true,
       "describe": "Run all code-is-law checks (script catalog, script outputs, prose recipes)",
       "exports": ["CodeIsLawReport", "runCodeIsLawChecks", "runCodeIsLawCli"],
       "help": "Usage: node scripts/code-is-law/check.mts [--skip-outputs] [--include-docs] [--json]"
     },
     {
-      "path": ".vowen/scripts/code-is-law/runtime.mts",
+      "path": ".pulk/scripts/code-is-law/runtime.mts",
       "isCli": true,
       "describe": "",
       "exports": ["REPO_ROOT", "ScriptMeta", "isMainModule", "runMain"]
     },
     {
-      "path": ".vowen/scripts/code-is-law/scaffold.mts",
+      "path": ".pulk/scripts/code-is-law/scaffold.mts",
       "isCli": true,
       "describe": "${escapedDescribe}",
       "exports": [
@@ -295,7 +295,7 @@
       "heavyJob": "${options.heavyJob}"
     },
     {
-      "path": ".vowen/scripts/code-is-law/shared.mts",
+      "path": ".pulk/scripts/code-is-law/shared.mts",
       "isCli": false,
       "describe": "Shared path, CLI-flag, and directory-walk helpers for code-is-law scripts.",
       "exports": [
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/constants/platform.mts",
+      "path": ".pulk/scripts/constants/platform.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -321,13 +321,13 @@
       ]
     },
     {
-      "path": ".vowen/scripts/env/boolean.mts",
+      "path": ".pulk/scripts/env/boolean.mts",
       "isCli": false,
       "describe": "",
       "exports": ["envAsBoolean"]
     },
     {
-      "path": ".vowen/scripts/env/rewire.mts",
+      "path": ".pulk/scripts/env/rewire.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -346,13 +346,13 @@
       ]
     },
     {
-      "path": ".vowen/scripts/errors/message.mts",
+      "path": ".pulk/scripts/errors/message.mts",
       "isCli": false,
       "describe": "",
       "exports": ["errorMessage"]
     },
     {
-      "path": ".vowen/scripts/fs/safe.mts",
+      "path": ".pulk/scripts/fs/safe.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/github/actions-runtime.mts",
+      "path": ".pulk/scripts/github/actions-runtime.mts",
       "isCli": false,
       "describe": "DRY readers for the GitHub Actions runner-injected runtime environment.",
       "exports": [
@@ -375,19 +375,19 @@
       ]
     },
     {
-      "path": ".vowen/scripts/http-request.mts",
+      "path": ".pulk/scripts/http-request.mts",
       "isCli": false,
       "describe": "Node-side HTTP request layer — the public surface (`httpJson`, `httpText`, `httpRequest`, `HttpResponseError`) for consumers on Node.",
       "exports": ["httpBytes", "httpJson", "httpText"]
     },
     {
-      "path": ".vowen/scripts/http-request/download.mts",
+      "path": ".pulk/scripts/http-request/download.mts",
       "isCli": false,
       "describe": "",
       "exports": []
     },
     {
-      "path": ".vowen/scripts/http-request/download/download-types.mts",
+      "path": ".pulk/scripts/http-request/download/download-types.mts",
       "isCli": false,
       "describe": "Types for HTTP download + checksum-fetch operations.",
       "exports": [
@@ -400,25 +400,25 @@
       ]
     },
     {
-      "path": ".vowen/scripts/http-request/download/download.mts",
+      "path": ".pulk/scripts/http-request/download/download.mts",
       "isCli": false,
       "describe": "Streaming file downloads with retries, progress callbacks, and SHA-256 verification.",
       "exports": ["httpDownload", "httpDownloadAttempt"]
     },
     {
-      "path": ".vowen/scripts/http-request/errors.mts",
+      "path": ".pulk/scripts/http-request/errors.mts",
       "isCli": false,
       "describe": "Error-message enrichment for HTTP/HTTPS requests.",
       "exports": ["enrichErrorMessage"]
     },
     {
-      "path": ".vowen/scripts/http-request/request-attempt.mts",
+      "path": ".pulk/scripts/http-request/request-attempt.mts",
       "isCli": false,
       "describe": "Single HTTP request attempt — the workhorse beneath the retrying `httpRequest` orchestrator.",
       "exports": ["httpRequestAttempt"]
     },
     {
-      "path": ".vowen/scripts/http-request/request-types.mts",
+      "path": ".pulk/scripts/http-request/request-types.mts",
       "isCli": false,
       "describe": "Types for HTTP request configuration — options, hooks, and Node `IncomingMessage` aliases.",
       "exports": [
@@ -431,33 +431,33 @@
       ]
     },
     {
-      "path": ".vowen/scripts/http-request/request.mts",
+      "path": ".pulk/scripts/http-request/request.mts",
       "isCli": false,
       "describe": "Core HTTP/HTTPS request loop — the retry orchestrator.",
       "exports": ["httpRequest"]
     },
     {
-      "path": ".vowen/scripts/http-request/response-reader.mts",
+      "path": ".pulk/scripts/http-request/response-reader.mts",
       "isCli": false,
       "describe": "Read a raw Node `IncomingMessage` into our `HttpResponse` shape.",
       "exports": ["decodeBody", "readIncomingResponse"]
     },
     {
-      "path": ".vowen/scripts/http-request/response-types.mts",
+      "path": ".pulk/scripts/http-request/response-types.mts",
       "isCli": false,
       "describe": "Types for HTTP response surface — `HttpResponse` with its fetch-like body accessors, and `HttpResponseError` for `throwOnError`.",
       "exports": ["HttpResponse", "HttpResponseError"]
     },
     {
-      "path": ".vowen/scripts/http-request/shared.mts",
+      "path": ".pulk/scripts/http-request/shared.mts",
       "isCli": false,
       "describe": "",
       "exports": ["getCrypto", "getFs", "getHttp", "getHttps"]
     },
     {
-      "path": ".vowen/scripts/http-request/user-agent.mts",
+      "path": ".pulk/scripts/http-request/user-agent.mts",
       "isCli": false,
-      "describe": "User-Agent header generation for vowen-utilities's outbound HTTP requests.",
+      "describe": "User-Agent header generation for pulk-utilities's outbound HTTP requests.",
       "exports": [
         "buildUserAgent",
         "chainUserAgents",
@@ -466,31 +466,31 @@
       ]
     },
     {
-      "path": ".vowen/scripts/lib/paths/windows.mts",
+      "path": ".pulk/scripts/lib/paths/windows.mts",
       "isCli": false,
       "describe": "MIT licensed. See LICENSE in the generated library.",
       "exports": ["splitWindowsPath"]
     },
     {
-      "path": ".vowen/scripts/logger/default.mts",
+      "path": ".pulk/scripts/logger/default.mts",
       "isCli": false,
       "describe": "",
       "exports": ["getDefaultLogger"]
     },
     {
-      "path": ".vowen/scripts/logger/logger.mts",
+      "path": ".pulk/scripts/logger/logger.mts",
       "isCli": false,
       "describe": "",
       "exports": ["LOG_SYMBOLS", "Logger", "LoggerOptions", "NodeLogger"]
     },
     {
-      "path": ".vowen/scripts/paths/normalize.mts",
+      "path": ".pulk/scripts/paths/normalize.mts",
       "isCli": false,
       "describe": "",
       "exports": ["foldPathForCompare", "normalizePath"]
     },
     {
-      "path": ".vowen/scripts/process/child-process.mts",
+      "path": ".pulk/scripts/process/child-process.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -504,25 +504,25 @@
       ]
     },
     {
-      "path": ".vowen/scripts/process/executable-path.mts",
+      "path": ".pulk/scripts/process/executable-path.mts",
       "isCli": false,
       "describe": "",
       "exports": ["TrustedExecutableResult", "resolveTrustedExecutable"]
     },
     {
-      "path": ".vowen/scripts/process/is-main-module.mts",
+      "path": ".pulk/scripts/process/is-main-module.mts",
       "isCli": true,
-      "describe": "Entrypoint detection for vowen scripts.",
+      "describe": "Entrypoint detection for pulk scripts.",
       "exports": ["isMainModule"]
     },
     {
-      "path": ".vowen/scripts/process/main/run.mts",
+      "path": ".pulk/scripts/process/main/run.mts",
       "isCli": true,
-      "describe": "Fail-soft entrypoint runner for vowen + repo CLI scripts.",
+      "describe": "Fail-soft entrypoint runner for pulk + repo CLI scripts.",
       "exports": ["runMain", "runMainAsync"]
     },
     {
-      "path": ".vowen/scripts/process/script-meta.mts",
+      "path": ".pulk/scripts/process/script-meta.mts",
       "isCli": false,
       "describe": "True when argv carries a bare `--`.",
       "exports": [
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/process/script-output.mts",
+      "path": ".pulk/scripts/process/script-output.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -549,7 +549,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/process/script-result.mts",
+      "path": ".pulk/scripts/process/script-result.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -560,13 +560,13 @@
       ]
     },
     {
-      "path": ".vowen/scripts/repository/aliases.mts",
+      "path": ".pulk/scripts/repository/aliases.mts",
       "isCli": false,
       "describe": "Reject alternate names that only forward to another package command.",
       "exports": ["scriptAliasProblems"]
     },
     {
-      "path": ".vowen/scripts/repository/checks.mts",
+      "path": ".pulk/scripts/repository/checks.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/repository/commands.mts",
+      "path": ".pulk/scripts/repository/commands.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -600,7 +600,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/repository/deopt.mts",
+      "path": ".pulk/scripts/repository/deopt.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -620,7 +620,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/repository/docs.mts",
+      "path": ".pulk/scripts/repository/docs.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -636,7 +636,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/repository/lockstep-report.mts",
+      "path": ".pulk/scripts/repository/lockstep-report.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -658,7 +658,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/repository/lockstep.mts",
+      "path": ".pulk/scripts/repository/lockstep.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -673,7 +673,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/repository/scope.mts",
+      "path": ".pulk/scripts/repository/scope.mts",
       "isCli": false,
       "describe": "",
       "exports": [
@@ -686,7 +686,7 @@
       ]
     },
     {
-      "path": ".vowen/scripts/repository/update.mts",
+      "path": ".pulk/scripts/repository/update.mts",
       "isCli": false,
       "describe": "",
       "exports": [

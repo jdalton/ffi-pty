@@ -47,7 +47,7 @@ export function testFiles(root: string, suite = 'unit'): string[] {
     tooling: [
       'test/scripts/**/*.test.mts',
       'test/paths/**/*.test.mts',
-      'test/.vowen/scripts/cache/**/*.test.mts',
+      'test/.pulk/scripts/cache/**/*.test.mts',
       'test/.config/coverage/**/*.test.mts',
     ],
     integration: ['test/src/**/*.integration.test.mts'],

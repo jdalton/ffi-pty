@@ -1,4 +1,4 @@
-# Inlined by Vowen. No third-party or local actions.
+# Inlined by Pulk. No third-party or local actions.
 name: 'sign: windows helpers'
 run-name: 'sign: windows helpers (${{ github.ref_name }})'
 on:
@@ -98,7 +98,7 @@ jobs:
 
       - name: Restore pnpm store
         id: cache
-        uses: ./.github/actions/vowen/cache-pnpm-store
+        uses: ./.github/actions/pulk/cache-pnpm-store
 
       - name: Install repository dependencies
         id: dependencies
@@ -108,7 +108,7 @@ jobs:
       - name: Save pnpm store
         if: always() && steps.dependencies.outcome == 'success' && steps.cache.outputs.cache-enabled == 'true' && env.PNPM_STORE_CACHE_HIT != 'true'
         run: |
-          node .vowen/scripts/cache/save.mts \
+          node .pulk/scripts/cache/save.mts \
             --path "$PNPM_STORE_PATH" \
             --key "$PNPM_STORE_CACHE_KEY"
       - name: Build the native helper

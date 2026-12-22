@@ -113,7 +113,7 @@ test('checks unrounded line and branch ratios at the same threshold', () => {
 })
 
 test('source fingerprints are stable, detect edits and reject paths outside the root', () => {
-  const root = mkdtempSync(join(tmpdir(), 'vowen-coverage-'))
+  const root = mkdtempSync(join(tmpdir(), 'pulk-coverage-'))
   try {
     writeFileSync(join(root, 'a.mts'), 'first')
     const first = sourceSnapshot(root, ['a.mts'])

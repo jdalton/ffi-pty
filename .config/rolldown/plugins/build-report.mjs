@@ -1,6 +1,6 @@
-export function buildReport({ fileName = 'vowen-build-report.json' } = {}) {
+export function buildReport({ fileName = 'pulk-build-report.json' } = {}) {
   return {
-    name: 'vowen-build-report',
+    name: 'pulk-build-report',
     generateBundle(options, bundle) {
       const chunks = Object.values(bundle).filter(item => item.type === 'chunk').map(chunk => ({
         fileName: chunk.fileName, bytes: Buffer.byteLength(chunk.code), imports: chunk.imports, dynamicImports: chunk.dynamicImports,

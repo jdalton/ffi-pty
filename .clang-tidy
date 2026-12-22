@@ -1,4 +1,4 @@
-# Vowen C++ lint defaults. Review enabled checks for this project.
+# Pulk C++ lint defaults. Review enabled checks for this project.
 Checks: >
   bugprone-*,
   cppcoreguidelines-*,

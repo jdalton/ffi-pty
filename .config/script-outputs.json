@@ -4,7 +4,7 @@
   "outputs": [
     {
       "output": ".config/scripts-catalog.generated.json",
-      "generator": ".vowen/scripts/code-is-law/catalog.mts",
+      "generator": ".pulk/scripts/code-is-law/catalog.mts",
       "args": ["--write"],
       "checkArgs": ["--check", "--quiet"]
     }

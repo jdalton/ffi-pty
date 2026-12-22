@@ -2,7 +2,7 @@
 export function outputPolicy({ maxBytes, maxChunks, forbidImports = [] } = {}) {
   for (const [name, value] of Object.entries({ maxBytes, maxChunks })) if (value !== undefined && (!Number.isSafeInteger(value) || value < 0)) throw new Error(`Invalid ${name}`)
   return {
-    name: 'vowen-output-policy',
+    name: 'pulk-output-policy',
     generateBundle(options, bundle) {
       const chunks = Object.values(bundle).filter(item => item.type === 'chunk')
       if (maxChunks !== undefined && chunks.length > maxChunks) this.error(`Chunk budget exceeded: ${chunks.length} > ${maxChunks}`)

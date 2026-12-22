@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .vowen/scripts/code-is-law/check-shell-hook.mts"
+            "command": "node .pulk/scripts/code-is-law/check-shell-hook.mts"
           }
         ]
       }

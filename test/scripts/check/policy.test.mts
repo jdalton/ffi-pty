@@ -20,11 +20,11 @@ import {
   checkPolicies,
 } from '../../../scripts/check/policy.mts'
 
-test('action manifests may use local Vowen actions but reject external actions', () => {
+test('action manifests may use local Pulk actions but reject external actions', () => {
   assert.deepEqual(
     actionManifestIssues(
       'action.yml',
-      'runs:\n  using: composite\n  steps:\n    - uses: ./.github/actions/vowen/runtime\n',
+      'runs:\n  using: composite\n  steps:\n    - uses: ./.github/actions/pulk/runtime\n',
     ),
     [],
   )
@@ -171,7 +171,7 @@ test('cache action skips only its unsupported Alpine ARM64 bridge and save', () 
   const action = parse(
     readFileSync(
       new URL(
-        '../../../.github/actions/vowen/cache-pnpm-store/action.yml',
+        '../../../.github/actions/pulk/cache-pnpm-store/action.yml',
         import.meta.url,
       ),
       'utf8',

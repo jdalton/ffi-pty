@@ -111,10 +111,10 @@
       "verify": [["pnpm", "run", "check"]]
     },
     {
-      "name": "vowen",
-      "gate": [["vowen", "plan"]],
+      "name": "pulk",
+      "gate": [["pulk", "plan"]],
       "apply": [
-        ["vowen", "inline", "--apply"],
+        ["pulk", "inline", "--apply"],
         ["pnpm", "install"]
       ],
       "verify": [["pnpm", "run", "coverage"]]

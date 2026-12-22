@@ -5,4 +5,4 @@ dist/
 artifacts/
 
 # Local setup progress
-.vowen/setup-progress.json
+.pulk/setup-progress.json
